@@ -1,0 +1,1 @@
+Este manual se genera desde [`docs/manual`](https://github.com/darrenarauz21/claupet/blob/main/docs/manual): para corregirlo, cámbielo allí. · This guide is generated from [`docs/manual`](https://github.com/darrenarauz21/claupet/blob/main/docs/manual): to fix it, change it there.
