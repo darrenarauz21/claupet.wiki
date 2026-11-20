@@ -121,13 +121,13 @@ the push-to-talk key only while you're speaking.
 
 ## Claupet Terminal
 
-### Codex, Gemini CLI or Copilot CLI don't show up
+### Codex, Gemini CLI, Copilot CLI or OpenCode don't show up
 
 They need to be installed and on the `PATH`. Check by typing their name in a terminal.
 
 ### An agent says it needs to sign in
 
-Run the command it shows once in a terminal (`gemini`, `copilot login`…), sign in and type in the session
+Run the command it shows once in a terminal (`gemini`, `copilot login`, `opencode auth login`…), sign in and type in the session
 again. [Claupet Terminal](Claupet-Terminal-%28EN%29#how-to-sign-in-to-the-other-agents) explains it.
 
 ### I closed the Console and my sessions closed
@@ -137,7 +137,9 @@ going, leave the Console open (you can minimize it).
 
 ### I can't choose a shell
 
-Shells in blocks need Windows 10 (1809) or newer. They're not available on macOS and Linux yet.
+On Windows, shells in blocks need Windows 10 (1809) or newer. On macOS and Linux, Claupet offers zsh, bash and
+PowerShell 7, whichever it finds: zsh and bash in `/bin` or on the PATH, and PowerShell 7 (`pwsh`) on the PATH. If one
+is missing, check that it's installed.
 
 ## Updates
 

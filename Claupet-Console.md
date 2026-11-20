@@ -2,10 +2,10 @@
 
 **Español** · [English](Claupet-Console-%28EN%29)
 
-La ventana grande de Claupet: el chat, la Terminal, el editor y todos los ajustes, en un solo lugar.
+La ventana grande de Claupet: el chat, la Terminal, el editor, Canvas, Proyectos y todos los ajustes, en un solo lugar.
 
 **En esta página:** [Cómo abrirla](#cómo-abrirla) · [El riel](#el-riel) · [Chat](#chat) ·
-[Editor](#editor) · [Ajustes](#ajustes) · [Accesos directos](#accesos-directos)
+[Editor](#editor) · [Canvas](#canvas) · [Proyectos](#proyectos) · [Ajustes](#ajustes) · [Accesos directos](#accesos-directos)
 
 ## Cómo abrirla
 
@@ -24,14 +24,25 @@ Hay una sola Console a la vez. Sigue el modo claro u oscuro del sistema y el col
 
 ## El riel
 
-A la izquierda, un riel con cuatro botones:
+A la izquierda, un riel con siete botones:
 
 | Botón | Para qué |
 |---|---|
 | 💬 **Chat** | Conversar con Claupet y guardar las conversaciones. |
 | ⌨️ **Terminal** | Sesiones de agentes y shells en bloques. Tiene su propia página: [Claupet Terminal](Claupet-Terminal). |
 | 📝 **Editor** | Abrir y escribir documentos y código. |
+| 🎨 **Canvas** | Documentos vivos que usted y cualquier IA editan a la vez. |
+| 📊 **Proyectos** | Los planes de sus proyectos: tablero, cronograma, diagrama y métricas. |
+| 🧑‍🔬 **Especialistas** | Agentes con su rol, sus instrucciones y sus herramientas (experimental). |
 | ⚙️ **Ajustes** | Todas las opciones de Claupet, por secciones. |
+
+### Buscar en toda la Console
+
+**Ctrl+Mayús+K**, desde cualquier sección, busca en toda la Console: las secciones, las opciones de Ajustes, las
+pestañas de la Terminal, los archivos del editor (abiertos y recientes), los canvas, los planes y los chats. Se
+escribe sin preocuparse por tildes ni mayúsculas; las flechas eligen, **Intro** lleva a lo elegido y **Esc** cierra.
+
+Dentro de una sección, **Ctrl+K** busca solo en ella: en Ajustes, en Canvas y en Proyectos.
 
 ## Chat
 
@@ -65,9 +76,10 @@ Un editor sencillo para documentos y código.
 
 | Qué | Cómo |
 |---|---|
-| **Documento** | El Markdown se ve sin sus marcas (títulos, negritas, enlaces, viñetas), salvo en la línea del cursor. |
+| **Texto** | El Markdown se ve sin sus marcas (títulos, negritas, enlaces, viñetas), salvo en la línea del cursor. |
 | **Código** | Números de línea y colores para C#, JavaScript, Python, PowerShell, SQL, HTML, CSS, JSON, XML y otros. |
 | **Archivos** | **Mostrar los archivos** lista los abiertos y los recientes. Las pestañas llevan un punto si hay cambios sin guardar. |
+| **Cambios de afuera** | Si un agente u otro programa cambia un archivo abierto, se recarga solo (Ctrl+Z lo devuelve). Si usted tiene cambios sin guardar, pregunta qué conservar; guardar tampoco pisa nada sin preguntar. |
 
 | Tecla | Qué hace |
 |---|---|
@@ -79,6 +91,110 @@ Un editor sencillo para documentos y código.
 
 Guarda en UTF-8 y, si cierra un archivo con cambios, pregunta antes.
 
+## Canvas
+
+Documentos vivos que usted y cualquier IA editan a la vez, al estilo de un canvas. Un canvas es una lista de secciones,
+cada una con su tipo:
+
+| Tipo | Qué es |
+|---|---|
+| **Texto** | Markdown: títulos, listas, tablas, enlaces. |
+| **Código** | En cualquier lenguaje. |
+| **HTML** | Una página o una app entera (con su CSS y JavaScript). En Windows se ve y se usa dentro del canvas, aislada; en macOS y Linux, con el botón que la abre en el navegador. |
+| **Diagrama** | Mermaid. Se dibuja en la app; los que no sabe dibujar se ven como código, y dibujados en el navegador y el PDF. |
+| **SVG**, **Datos** (JSON o CSV, que se ve como tabla o gráfico) e **Imagen** | Gráficos, tablas y resultados, imágenes. |
+| **Plan** | Etapas y tareas con resumen, tablero y cronograma. |
+
+**Con los agentes.** Pídale a un agente de la [Terminal](Claupet-Terminal) «hazlo en un canvas»: Claude Code, Codex, Gemini
+CLI y Copilot reciben Claupet Canvas al abrirse (es un servidor MCP), con el modelo que usen. El canvas aparece en la
+Console y se actualiza mientras el agente lo edita; lo que acaba de cambiar se marca un momento. El agente no reescribe
+todo: cambia el pedazo que hace falta, así que puede seguir escribiendo usted en otra sección. Lo que usted le pide desde
+el canvas (Ctrl+J o el chat de la mesa de diseño) va a una sesión del proyecto del canvas, nunca a la de otro; si no hay
+ninguna, se abre una en su carpeta.
+
+**La lista.** Los canvas se agrupan por el proyecto (la carpeta) en que se hicieron, como las sesiones de la Terminal:
+primero el que tiene el canvas más reciente y, al final, los que no son de ningún proyecto. El título de cada proyecto se
+pliega al tocarlo. Cada canvas muestra un punto de color por cada agente que trabajó en él y los modelos con que lo hizo,
+juntos (por ejemplo, «Opus 5.5, Fable 5.2»; los cambios hechos antes de la 2.7.1 no guardaban el modelo y muestran el
+agente), usted al final, y hace cuánto cambió, que se actualiza solo. Al pasar el mouse se ve cada agente con sus modelos;
+las versiones y las secciones también dicen con qué modelo se hicieron. **Buscar** encuentra por título, por proyecto, por
+agente o por modelo.
+
+**Borrar.** Un canvas borrado va a la papelera: **Deshacer**, en el aviso, lo devuelve con todo su historial. Pasados 30
+días se borra del todo.
+
+**Comentarios.** El botón de comentario de cada sección deja una nota (para la IA o para usted). Los agentes los leen,
+los responden y los marcan como resueltos.
+
+**Versiones.** Cada cambio, suyo o de un agente, es una versión nueva. **Versiones** muestra quién cambió qué y permite
+volver a una anterior (la de ahora queda guardada).
+
+**Editar.** El lápiz de cada sección la abre para escribir. Ctrl+Intro o un clic afuera la guarda, y también cambiar de
+canvas o cerrar la ventana; **Esc descarta lo escrito**. Ctrl+K busca e inserta, Ctrl+N crea un canvas y Ctrl+J le pide un
+cambio a la IA.
+
+**Ligar a un plan.** El botón de enlace de la barra liga el canvas a un plan. Se ve su avance en la barra y, al tocarlo,
+sus detalles en [Proyectos](#proyectos). Un canvas se liga a un solo plan; un plan puede tener varios canvas. Un agente
+también puede ligarlos.
+
+**Exportar.** PDF, Word, Markdown, una página HTML que se abre sola en cualquier navegador, o JSON. También **Ver en el
+navegador**. El PDF necesita Microsoft Edge, Google Chrome o Chromium; cada sección HTML o SVG va en sus propias hojas,
+entera y con sus colores. En Word, los diagramas y el HTML van como texto.
+
+**Desde otras apps.** **⋯ › Usar desde otras apps** copia la configuración MCP para pegarla en Claude Desktop, Cursor,
+VS Code o cualquier app con MCP: sus modelos verán y editarán los mismos canvas. A mano, el comando es
+`Claupet --canvas-mcp`.
+
+Se guardan en la carpeta de datos de Claupet, en `Canvas` (en Windows, `%APPDATA%\Claupet\Canvas`).
+
+## Proyectos
+
+Los planes (`*.plan.json`) de las carpetas vinculadas en la Terminal, cada uno con su avance y sus atrasos. Los escriben las
+IAs (con las herramientas `plan_*`) o usted: el archivo sigue en la carpeta del proyecto, y lo que cambia ahí se ve solo. El
+**+** crea un plan o abre uno de otra carpeta.
+
+| Vista | Qué muestra |
+|---|---|
+| **Resumen** | El avance, lo atrasado y bloqueado, lo que se puede hacer ahora y cada etapa. |
+| **Tablero** | Las tareas por estado. Arrastre una tarjeta a otra columna para cambiar su estado. |
+| **Cronograma** | Las barras por día, las dependencias, los hitos y la línea de hoy. |
+| **Diagrama** | Qué depende de qué. Al pasar el mouse se resalta la cadena de una tarea; Ctrl+rueda acerca o aleja. |
+| **Métricas** | El avance real contra el ideal y las horas reales contra las estimadas. |
+| **Actividad** | Quién hizo qué y cuándo, desde que Claupet ve el plan. |
+
+**Buscar.** Arriba de la lista se busca por proyecto o por tarea; la lupa de la barra atenúa lo que no coincide dentro del
+plan, y **Ctrl+K** busca en todos. El embudo filtra por atrasadas, bloqueadas, listas o en curso. Las teclas 1 a 6 cambian de vista.
+
+**Una tarea.** Al tocarla se abre su detalle: su estado (se guarda en el archivo), sus horas, lo que necesita y lo que la
+espera. **Trabajar en esto** pone la tarea en curso y abre una sesión de Claude Code en la carpeta del proyecto que empieza a
+trabajar de una vez: con el plan, la etapa, las notas y lo que ya está hecho, y la indicación de marcar la tarea al terminar. La
+barra de abajo le pide un cambio a una sesión de esa misma carpeta (si no hay, abre una que empieza con su pedido).
+
+**Canvas del plan.** El botón de canvas de la barra abre los que están ligados a este plan o crea uno nuevo, ya ligado.
+
+**Exportar a PDF.** El botón de la barra guarda la vista que se ve o todo el plan como un informe: hojas carta en blanco,
+con el mismo contenido en tablas y gráficos pensados para leer o imprimir, sea cual sea el tema. Lo que no cabe sigue en
+la hoja siguiente.
+
+## Especialistas
+
+> [!NOTE]
+> **Experimental.** Esta vista todavía no está terminada: puede cambiar o fallar.
+
+Un especialista es un agente con nombre, rol, instrucciones y herramientas, listo para abrir en la Terminal. Por
+ejemplo, un «Revisor de PRs» con Claude Code, sus reglas para revisar y el servidor de GitHub.
+
+- Con **+** se crea uno. El nombre y el rol se escriben en el mismo lugar; tocando el ícono grande se cambian el
+  color y el ícono. Todo se guarda solo.
+- **Agente**: Claude Code, Codex, Gemini, Copilot u OpenCode. Con Claude Code también se eligen el modelo y el esfuerzo.
+- **Carpeta**: dónde abre; si no se elige, en la del proyecto que se está usando.
+- **Herramientas**: el canvas de Claupet y los servidores MCP de sus extensiones. El escudo dice si el agente
+  pide permiso antes de usar cada una o la usa sin preguntar. El **+** lleva a las extensiones para sumar más.
+- **Buscar**, arriba de la lista, filtra por nombre o rol.
+- **▶ Abrir** lo abre como una pestaña de la Terminal (en la lista, ▶ aparece al pasar el mouse). También aparece en el menú **+** de la Terminal.
+- Los que traen las extensiones están en **De extensiones**, de solo lectura: **Duplicar** hace una copia suya.
+- En **⋯** está **Exportar como .json**, para compartirlo.
+
 ## Ajustes
 
 Todas las opciones de Claupet, en secciones: **General**, **Avisos**, **Apariencia**, **Mascota**,
@@ -87,6 +203,8 @@ ajustes rápidos del ícono traen solo lo de todos los días; aquí está todo.
 
 Las listas para elegir se manejan también con el teclado: flechas, **Intro** para elegir y **Esc** para
 cerrar.
+
+**Ctrl+K** busca entre todas las opciones, de cualquier sección: lleva a la opción elegida y la marca un momento.
 
 Cada opción está explicada en [Ajustes](Ajustes).
 

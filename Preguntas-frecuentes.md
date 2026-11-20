@@ -121,13 +121,13 @@ hablar solo mientras habla.
 
 ## Claupet Terminal
 
-### Codex, Gemini CLI o Copilot CLI no aparecen
+### Codex, Gemini CLI, Copilot CLI u OpenCode no aparecen
 
 Tienen que estar instalados y en el `PATH`. Compruébelo escribiendo su nombre en una terminal.
 
 ### Un agente dice que necesita iniciar sesión
 
-Ejecute una vez en una terminal el comando que indica (`gemini`, `copilot login`…), inicie sesión y vuelva a
+Ejecute una vez en una terminal el comando que indica (`gemini`, `copilot login`, `opencode auth login`…), inicie sesión y vuelva a
 escribir en la sesión. Lo explica [Claupet Terminal](Claupet-Terminal#cómo-iniciar-sesión-en-los-otros-agentes).
 
 ### Cerré la Console y se cerraron mis sesiones
@@ -137,7 +137,9 @@ deje la Console abierta (puede minimizarla).
 
 ### No puedo elegir un shell
 
-Los shells en bloques necesitan Windows 10 (1809) o más nuevo. En macOS y Linux todavía no están.
+En Windows, los shells en bloques necesitan Windows 10 (1809) o más nuevo. En macOS y Linux, Claupet ofrece zsh,
+bash y PowerShell 7, los que encuentre: zsh y bash en `/bin` o en el PATH, y PowerShell 7 (`pwsh`) en el PATH. Si
+falta uno, revise que esté instalado.
 
 ## Actualizaciones
 

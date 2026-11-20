@@ -2,10 +2,10 @@
 
 **English** · [Español](Claupet-Console)
 
-Claupet's big window: the chat, the Terminal, the editor and every setting, all in one place.
+Claupet's big window: the chat, the Terminal, the editor, Canvas, Projects and every setting, all in one place.
 
 **On this page:** [How to open it](#how-to-open-it) · [The rail](#the-rail) · [Chat](#chat) ·
-[Editor](#editor) · [Settings](#settings) · [Shortcuts](#shortcuts)
+[Editor](#editor) · [Canvas](#canvas) · [Projects](#projects) · [Settings](#settings) · [Shortcuts](#shortcuts)
 
 ## How to open it
 
@@ -25,14 +25,25 @@ picked.
 
 ## The rail
 
-On the left, a rail with four buttons:
+On the left, a rail with seven buttons:
 
 | Button | What for |
 |---|---|
 | 💬 **Chat** | Talk to Claupet and keep your conversations. |
 | ⌨️ **Terminal** | Agent sessions and shells in blocks. It has its own page: [Claupet Terminal](Claupet-Terminal-%28EN%29). |
 | 📝 **Editor** | Open and write documents and code. |
+| 🎨 **Canvas** | Live documents you and any AI edit together. |
+| 📊 **Projects** | Your projects' plans: board, timeline, diagram and metrics. |
+| 🧑‍🔬 **Specialists** | Agents with their role, instructions and tools (experimental). |
 | ⚙️ **Settings** | All of Claupet's options, by section. |
+
+### Search the whole Console
+
+**Ctrl+Shift+K**, from any section, searches the whole Console: the sections, the Settings options, the Terminal
+tabs, the editor's files (open and recent), the canvases, the plans and the chats. Accents and capitals don't matter;
+the arrows choose, **Enter** goes to the result and **Esc** closes.
+
+Inside a section, **Ctrl+K** searches only that section: in Settings, Canvas and Projects.
 
 ## Chat
 
@@ -66,9 +77,10 @@ A simple editor for documents and code.
 
 | What | How |
 |---|---|
-| **Document** | Markdown shows without its marks (headings, bold, links, bullets), except on the cursor's line. |
+| **Text** | Markdown shows without its marks (headings, bold, links, bullets), except on the cursor's line. |
 | **Code** | Line numbers and colors for C#, JavaScript, Python, PowerShell, SQL, HTML, CSS, JSON, XML and more. |
 | **Files** | **Show files** lists the open and recent ones. Tabs get a dot when there are unsaved changes. |
+| **Outside changes** | If an agent or another program changes an open file, it reloads on its own (Ctrl+Z brings it back). If you have unsaved changes, it asks what to keep; saving doesn't overwrite anything without asking either. |
 
 | Key | What it does |
 |---|---|
@@ -80,6 +92,108 @@ A simple editor for documents and code.
 
 It saves in UTF-8 and, if you close a file with changes, asks first.
 
+## Canvas
+
+Live documents you and any AI edit together, canvas style. A canvas is a list of sections, each with its kind:
+
+| Kind | What it is |
+|---|---|
+| **Text** | Markdown: headings, lists, tables, links. |
+| **Code** | In any language. |
+| **HTML** | A whole page or app (with its CSS and JavaScript). On Windows it shows and works inside the canvas, sandboxed; on macOS and Linux, through the button that opens it in the browser. |
+| **Diagram** | Mermaid. Drawn in the app; those it can't draw show as code, and drawn in the browser and the PDF. |
+| **SVG**, **Data** (JSON or CSV, shown as a table or chart) and **Image** | Graphics, tables and results, images. |
+| **Plan** | Stages and tasks with a summary, a board and a timeline. |
+
+**With agents.** Ask an agent in the [Terminal](Claupet-Terminal-%28EN%29) to "do it in a canvas": Claude Code, Codex, Gemini CLI and
+Copilot get Claupet Canvas when they start (it's an MCP server), whatever model they use. The canvas shows up in the
+Console and updates while the agent edits it; what just changed is highlighted for a moment. The agent doesn't rewrite
+everything: it changes the piece it needs, so you can keep writing in another section. What you ask from the canvas
+(Ctrl+J or the design desk's chat) goes to a session of the canvas's project, never to another project's; if there is
+none, one opens in its folder.
+
+**The list.** Canvases are grouped by the project (the folder) they were made in, like the Terminal's sessions: first
+the one with the most recent canvas and, at the end, those that belong to no project. Tap a project's title to fold it.
+Each canvas shows a colored dot for each agent that worked on it and the models it used, together (for example, "Opus
+5.5, Fable 5.2"; changes made before 2.7.1 didn't record the model and show the agent), you last, and how long ago it
+changed, which updates on its own. Hover to see each agent with its models; versions and sections also say which model
+made them. **Search** finds by title, by project, by agent or by model.
+
+**Delete.** A deleted canvas goes to the trash: **Undo**, in the notice, brings it back with its whole history. After 30
+days it's deleted for good.
+
+**Comments.** Each section's comment button leaves a note (for the AI or for yourself). Agents read them, reply and mark
+them resolved.
+
+**Versions.** Every change, yours or an agent's, is a new version. **Versions** shows who changed what and lets you go
+back to an earlier one (the current one is kept).
+
+**Edit.** Each section's pencil opens it for typing. Ctrl+Enter or a click outside saves it, and so does switching canvas
+or closing the window; **Esc discards what you typed**. Ctrl+K searches and inserts, Ctrl+N creates a canvas and Ctrl+J
+asks the AI for a change.
+
+**Link to a plan.** The link button in the bar links the canvas to a plan. Its progress shows in the bar and, when you
+touch it, its details open in [Projects](#projects). A canvas links to one plan; a plan can have several canvases. An
+agent can link them too.
+
+**Export.** PDF, Word, Markdown, an HTML page that opens on its own in any browser, or JSON. Also **View in the browser**.
+PDF needs Microsoft Edge, Google Chrome or Chromium; each HTML or SVG section gets its own pages, whole and in its
+colors. In Word, diagrams and HTML go in as text.
+
+**From other apps.** **⋯ › Use from other apps** copies the MCP configuration to paste into Claude Desktop, Cursor,
+VS Code or any app with MCP: their models will see and edit the same canvases. By hand, the command is
+`Claupet --canvas-mcp`.
+
+They're kept in Claupet's data folder, under `Canvas` (on Windows, `%APPDATA%\Claupet\Canvas`).
+
+## Projects
+
+The plans (`*.plan.json`) in the folders linked in the Terminal, each with its progress and delays. AIs write them (with the
+`plan_*` tools) or you do: the file stays in the project's folder, and whatever changes there shows up on its own. The **+**
+creates a plan or opens one from another folder.
+
+| View | What it shows |
+|---|---|
+| **Summary** | Progress, what's overdue and blocked, what can be done now, and each stage. |
+| **Board** | Tasks by status. Drag a card to another column to change its status. |
+| **Timeline** | Bars by day, dependencies, milestones and today's line. |
+| **Diagram** | What depends on what. Hovering highlights a task's chain; Ctrl+wheel zooms. |
+| **Metrics** | Actual progress against ideal, and actual hours against estimated. |
+| **Activity** | Who did what and when, since Claupet has been watching the plan. |
+
+**Search.** Above the list you search by project or task; the magnifier in the bar dims what doesn't match inside the plan,
+and **Ctrl+K** searches all of them. The funnel filters by overdue, blocked, ready or in progress. Keys 1 to 6 switch views.
+
+**A task.** Tapping it opens its details: its status (saved to the file), hours, what it needs and what's waiting on it.
+**Work on this** sets the task in progress and opens a Claude Code session in the project's folder that starts working right
+away: with the plan, the stage, the notes and what's already done, and the instruction to mark the task when it's finished. The
+bar at the bottom asks a session in that same folder for a change (if there's none, it opens one that starts with your request).
+
+**The plan's canvases.** The canvas button in the bar opens the ones linked to this plan or creates a new one, already linked.
+
+**Export to PDF.** The button in the bar saves the current view or the whole plan as a report: white letter pages, with the
+same content in tables and charts made for reading or printing, whatever your theme. What doesn't fit continues on the
+next page.
+
+## Specialists
+
+> [!NOTE]
+> **Experimental.** This view isn't finished yet: it may change or fail.
+
+A specialist is an agent with a name, role, instructions and tools, ready to open in the Terminal. For example, a
+"PR reviewer" with Claude Code, its review rules and the GitHub server.
+
+- **+** creates one. You type the name and role in place; tap the big icon to change its color and icon.
+  Everything saves on its own.
+- **Agent**: Claude Code, Codex, Gemini, Copilot or OpenCode. With Claude Code you also pick the model and effort.
+- **Folder**: where it opens; if you don't pick one, in the project you're using.
+- **Tools**: Claupet's canvas and the MCP servers of your extensions. The shield says whether the agent asks
+  before using each one or uses it without asking. **+** takes you to extensions to add more.
+- **Search**, above the list, filters by name or role.
+- **▶ Open** opens it as a Terminal tab (in the list, ▶ shows up on hover). It also shows up in the Terminal's **+** menu.
+- The ones extensions bring are under **From extensions**, read-only: **Duplicate** makes your own copy.
+- **⋯** has **Export as .json**, to share it.
+
 ## Settings
 
 All of Claupet's options, in sections: **General**, **Alerts**, **Appearance**, **Pet**, **Assistant**,
@@ -87,6 +201,8 @@ All of Claupet's options, in sections: **General**, **Alerts**, **Appearance**, 
 settings only have the everyday ones; everything is here.
 
 Dropdown lists work with the keyboard too: the arrows, **Enter** to choose and **Esc** to close.
+
+**Ctrl+K** searches every option, in any section: it goes to the option you pick and highlights it for a moment.
 
 Every option is explained in [Settings](Settings).
 
